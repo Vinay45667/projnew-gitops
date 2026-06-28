@@ -6,7 +6,7 @@ metadata:
   labels:
     app: projnew
 spec:
-  replicas: 1                       # Number of copies. Change to 3 and commit to see GitOps in action.
+  replicas: 3                       # Number of copies. Change to 3 and commit to see GitOps in action.
   selector:
     matchLabels:
       app: projnew
