@@ -1,0 +1,14 @@
+# service.yaml - gives the pods one stable address and exposes the app.
+apiVersion: v1
+kind: Service
+metadata:
+  name: projnew-service
+spec:
+  selector:
+    app: projnew                # Routes traffic to pods labelled app=projnew.
+  ports:
+    - protocol: TCP
+      port: 80                  # Service port.
+      targetPort: 8080          # Forwarded to the app's port on the pods.
+      nodePort: 30080           # External port on the node (NodePort range 30000-32767).
+  type: NodePort                # Reachable from outside the cluster (good for learning).

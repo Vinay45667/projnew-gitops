@@ -1,0 +1,42 @@
+# deployment.yaml - how Kubernetes runs the ProjNew app.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: projnew
+  labels:
+    app: projnew
+spec:
+  replicas: 1                       # Number of copies. Change to 3 and commit to see GitOps in action.
+  selector:
+    matchLabels:
+      app: projnew
+  template:
+    metadata:
+      labels:
+        app: projnew
+    spec:
+      containers:
+        - name: projnew
+          image: vinay2431/projnew:latest   # The image you pushed to Docker Hub.
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8080           # The app listens on 8080.
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "512Mi"
+              cpu: "500m"
+          readinessProbe:                   # Ready to receive traffic only after "/" responds.
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          livenessProbe:                    # Restarted automatically if "/" stops responding.
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 60
+            periodSeconds: 15
